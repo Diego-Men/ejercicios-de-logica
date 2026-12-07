@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casos de lógica de programación</title>
+<style>
+  :root {
+    --fondo: #f3f6fb; --panel: #ffffff; --texto: #1c2733; --suave: #5b6b7c;
+    --borde: #d5dde8; --acento: #1f5fbf; --acento-txt: #ffffff; --salida: #eaf0f8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #12171d; --panel: #1b222b; --texto: #e6ecf3; --suave: #93a2b3;
+      --borde: #2e3844; --acento: #6aa3f5; --acento-txt: #0d1620; --salida: #151b23;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.5; }
+  header { padding: 28px 20px 8px; max-width: 820px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 1.7rem; }
+  header p { margin: 0; color: var(--suave); }
+  nav { max-width: 820px; margin: 16px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav button { border: 1px solid var(--borde); background: var(--panel); color: var(--texto); padding: 8px 14px; border-radius: 8px; cursor: pointer; font: inherit; }
+  nav button.activo { background: var(--acento); color: var(--acento-txt); border-color: var(--acento); }
+  main { max-width: 820px; margin: 16px auto 40px; padding: 0 20px; }
+  section { display: none; background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 22px; }
+  section.activo { display: block; }
+  h2 { margin-top: 0; font-size: 1.25rem; }
+  .desc { color: var(--suave); margin-top: 0; }
+  label { display: block; margin: 12px 0 4px; font-weight: 600; }
+  input, select { width: 100%; max-width: 420px; padding: 8px 10px; border: 1px solid var(--borde); border-radius: 8px; background: var(--fondo); color: var(--texto); font: inherit; }
+  .ejecutar { margin-top: 16px; padding: 9px 20px; border: 0; border-radius: 8px; background: var(--acento); color: var(--acento-txt); font: inherit; font-weight: 600; cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  .salida { margin-top: 16px; padding: 12px 14px; background: var(--salida); border-radius: 8px; min-height: 44px; white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; overflow-x: auto; }
+  ul.lista { color: var(--suave); padding-left: 20px; margin: 8px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Casos de lógica de programación</h1>
+  <p>Elige un caso, escribe tus datos y presiona el botón para ejecutarlo.</p>
+</header>
+
+<nav id="menu"></nav>
+
+<main>
+  <!-- CASO 1 -->
+  <section id="c1">
+    <h2>Caso 1: Piedra, papel o tijera</h2>
+    <p class="desc">Calcula quién gana más partidas. Cada jugada se escribe como Jugador1-Jugador2 con R (piedra), P (papel) o S (tijera).</p>
+    <label for="j">Jugadas separadas por coma</label>
+    <input id="j" value="R-S, S-R, P-S">
+    <button class="ejecutar" onclick="caso1()">Calcular ganador</button>
+    <div class="salida" id="o1" aria-live="polite"></div>
+  </section>
+
+  <!-- CASO 2 -->
+  <section id="c2">
+    <h2>Caso 2: Figuras con asteriscos</h2>
+    <p class="desc">Dibuja una figura con el tamaño de lado que indiques.</p>
+    <label for="lado">Tamaño del lado</label>
+    <input id="lado" type="number" value="5" min="1" max="40">
+    <label for="fig">Figura</label>
+    <select id="fig">
+      <option value="cuadrado">Cuadrado</option>
+      <option value="triangulo">Triángulo</option>
+      <option value="rombo">Rombo (extra)</option>
+      <option value="hueco">Cuadrado hueco (extra)</option>
+    </select>
+    <button class="ejecutar" onclick="caso2()">Dibujar</button>
+    <div class="salida" id="o2" aria-live="polite"></div>
+  </section>
+
+  <!-- CASO 3 -->
+  <section id="c3">
+    <h2>Caso 3: Vectores ortogonales</h2>
+    <p class="desc">Dos vectores son ortogonales cuando su producto punto es cero. Deben tener la misma longitud.</p>
+    <label for="va">Vector A (números separados por coma)</label>
+    <input id="va" value="1, -2">
+    <label for="vb">Vector B</label>
+    <input id="vb" value="2, 1">
+    <button class="ejecutar" onclick="caso3()">Comprobar</button>
+    <div class="salida" id="o3" aria-live="polite"></div>
+  </section>
+
+  <!-- CASO 4 -->
+  <section id="c4">
+    <h2>Caso 4: Máquina expendedora</h2>
+    <p class="desc">Monedas aceptadas (en céntimos): 5, 10, 50, 100 y 200.</p>
+    <ul class="lista">
+      <li>1: Agua (100)</li><li>2: Refresco (150)</li><li>3: Galletas (200)</li><li>4: Chocolate (255)</li>
+    </ul>
+    <label for="mon">Monedas separadas por coma</label>
+    <input id="mon" value="200, 100">
+    <label for="prod">Número de producto</label>
+    <input id="prod" type="number" value="3">
+    <button class="ejecutar" onclick="caso4()">Comprar</button>
+    <div class="salida" id="o4" aria-live="polite"></div>
+  </section>
+
+  <!-- CASO 5 -->
+  <section id="c5">
+    <h2>Caso 5: Ordenar números</h2>
+    <p class="desc">Ordena una lista sin usar funciones automáticas del lenguaje (método burbuja).</p>
+    <label for="nums">Números separados por coma</label>
+    <input id="nums" value="2, 9, 4, 8, 6">
+    <label for="ord">Orden</label>
+    <select id="ord"><option value="Asc">Asc (menor a mayor)</option><option value="Desc">Desc (mayor a menor)</option></select>
+    <button class="ejecutar" onclick="caso5()">Ordenar</button>
+    <div class="salida" id="o5" aria-live="polite"></div>
+  </section>
+</main>
+
+<script>
+  // ---------- Navegación ----------
+  const titulos = ["Caso 1", "Caso 2", "Caso 3", "Caso 4", "Caso 5"];
+  const menu = document.getElementById("menu");
+  function mostrar(n) {
+    document.querySelectorAll("section").forEach((s, i) => s.classList.toggle("activo", i === n));
+    menu.querySelectorAll("button").forEach((b, i) => b.classList.toggle("activo", i === n));
+  }
+  titulos.forEach((t, i) => {
+    const b = document.createElement("button");
+    b.textContent = t;
+    b.onclick = () => mostrar(i);
+    menu.appendChild(b);
+  });
+  mostrar(0);
+
+  const num = s => s.split(",").filter(x => x.trim() !== "").map(x => Number(x.trim()));
+
+  // ---------- Caso 1 ----------
+  function caso1() {
+    const partidas = document.getElementById("j").value.split(",").map(p => p.trim().toUpperCase().split("-"));
+    const out = document.getElementById("o1");
+    if (!partidas.every(p => p.length === 2 && p.every(x => ["R", "P", "S"].includes(x)))) {
+      out.textContent = "Jugadas no válidas. Usa el formato R-S, P-R y solo las letras R, P o S.";
+      return;
+    }
+    const gana = { R: "S", S: "P", P: "R" };
+    let p1 = 0, p2 = 0;
+    for (const [a, b] of partidas) {
+      if (gana[a] === b) p1++;
+      else if (gana[b] === a) p2++;
+    }
+    const r = p1 > p2 ? "Player 1" : p2 > p1 ? "Player 2" : "Tie";
+    out.textContent = "Resultado: " + r + "\nPartidas ganadas: Jugador 1 = " + p1 + ", Jugador 2 = " + p2;
+  }
+
+  // ---------- Caso 2 ----------
+  function caso2() {
+    const n = parseInt(document.getElementById("lado").value);
+    const out = document.getElementById("o2");
+    if (!(n > 0 && n <= 40)) { out.textContent = "Escribe un tamaño entre 1 y 40."; return; }
+    const f = document.getElementById("fig").value;
+    let r = "";
+    if (f === "cuadrado") {
+      for (let i = 0; i < n; i++) r += "* ".repeat(n).trimEnd() + "\n";
+    } else if (f === "triangulo") {
+      for (let i = 1; i <= n; i++) r += " ".repeat(n - i) + "* ".repeat(i).trimEnd() + "\n";
+    } else if (f === "rombo") {
+      for (let i = 1; i <= n; i++) r += " ".repeat(n - i) + "* ".repeat(i).trimEnd() + "\n";
+      for (let i = n - 1; i >= 1; i--) r += " ".repeat(n - i) + "* ".repeat(i).trimEnd() + "\n";
+    } else {
+      for (let i = 0; i < n; i++) {
+        const fila = [];
+        for (let j = 0; j < n; j++) fila.push(i === 0 || i === n - 1 || j === 0 || j === n - 1 ? "*" : " ");
+        r += fila.join(" ") + "\n";
+      }
+    }
+    out.textContent = r;
+  }
+
+  // ---------- Caso 3 ----------
+  function caso3() {
+    const a = num(document.getElementById("va").value);
+    const b = num(document.getElementById("vb").value);
+    const out = document.getElementById("o3");
+    if (a.length === 0 || a.some(isNaN) || b.some(isNaN)) { out.textContent = "Escribe solo números separados por coma."; return; }
+    if (a.length !== b.length) { out.textContent = "Los vectores deben tener la misma longitud."; return; }
+    let pp = 0;
+    for (let i = 0; i < a.length; i++) pp += a[i] * b[i];
+    out.textContent = "Producto punto: " + pp + "\n" + (pp === 0 ? "Sí son ortogonales (true)" : "No son ortogonales (false)");
+  }
+
+  // ---------- Caso 4 ----------
+  function caso4() {
+    const productos = { 1: ["Agua", 100], 2: ["Refresco", 150], 3: ["Galletas", 200], 4: ["Chocolate", 255] };
+    const validas = [200, 100, 50, 10, 5];
+    const monedas = num(document.getElementById("mon").value);
+    const n = parseInt(document.getElementById("prod").value);
+    const out = document.getElementById("o4");
+    const falla = msg => { out.textContent = msg + "\nProducto: ninguno\nDevolución: [" + monedas.join(", ") + "]"; };
+
+    if (monedas.some(m => !validas.includes(m))) return falla("Hay monedas no soportadas.");
+    if (!productos[n]) return falla("El producto no existe.");
+    const total = monedas.reduce((s, m) => s + m, 0);
+    const [nombre, precio] = productos[n];
+    if (total < precio) return falla("Dinero insuficiente.");
+
+    let resto = total - precio;
+    const cambio = [];
+    for (const m of validas) while (resto >= m) { cambio.push(m); resto -= m; }
+    out.textContent = "Compra realizada.\nProducto: " + nombre + "\nDevolución: [" + cambio.join(", ") + "]";
+  }
+
+  // ---------- Caso 5 ----------
+  function caso5() {
+    const lista = num(document.getElementById("nums").value);
+    const orden = document.getElementById("ord").value;
+    const out = document.getElementById("o5");
+    if (lista.length === 0 || lista.some(isNaN)) { out.textContent = "Escribe solo números separados por coma."; return; }
+    const arr = [...lista];
+    for (let i = 0; i < arr.length - 1; i++) {
+      for (let j = 0; j < arr.length - 1 - i; j++) {
+        const cambiar = orden === "Asc" ? arr[j] > arr[j + 1] : arr[j] < arr[j + 1];
+        if (cambiar) { const t = arr[j]; arr[j] = arr[j + 1]; arr[j + 1] = t; }
+      }
+    }
+    out.textContent = "Resultado: [" + arr.join(", ") + "]";
+  }
+</script>
+</body>
+</html>
