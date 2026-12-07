@@ -17,3 +17,5 @@ Descarga cualquier archivo `.html` y ábrelo con doble clic en tu navegador.
 # Autor
 
 Diego Alberto Mendoza Jimenez
+
+Ver el proyecto en línea: https://diego-men.github.io/ejercicios-de-logica/
