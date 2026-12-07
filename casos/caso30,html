@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Caso 5 - Ordenar números</title>
+</head>
+<body>
+  <h1>Caso 5: Ordenar números</h1>
+  <label>Números (separados por coma): <input id="numeros" value="2, 9, 4, 8, 6" size="30"></label>
+  <select id="orden">
+    <option value="Asc">Asc (menor a mayor)</option>
+    <option value="Desc">Desc (mayor a menor)</option>
+  </select>
+  <button onclick="ordenar()">Ordenar</button>
+  <p id="resultado"></p>
+
+  <script>
+    // Ordenamiento burbuja, sin usar sort()
+    function ordenarLista(lista, orden) {
+      const arr = [...lista]; // copia para no modificar la original
+      for (let i = 0; i < arr.length - 1; i++) {
+        for (let j = 0; j < arr.length - 1 - i; j++) {
+          const cambiar = orden === "Asc" ? arr[j] > arr[j + 1] : arr[j] < arr[j + 1];
+          if (cambiar) {
+            const temp = arr[j];
+            arr[j] = arr[j + 1];
+            arr[j + 1] = temp;
+          }
+        }
+      }
+      return arr;
+    }
+
+    function ordenar() {
+      const lista = document.getElementById("numeros").value.split(",").map(x => Number(x.trim()));
+      const orden = document.getElementById("orden").value;
+      const salida = document.getElementById("resultado");
+      if (lista.some(isNaN)) {
+        salida.textContent = "Escribe solo números separados por coma.";
+        return;
+      }
+      salida.textContent = "Resultado: [" + ordenarLista(lista, orden).join(", ") + "]";
+    }
+  </script>
+</body>
+</html>
