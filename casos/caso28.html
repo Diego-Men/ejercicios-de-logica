@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Caso 3 - Vectores ortogonales</title>
+</head>
+<body>
+  <h1>Caso 3: Vectores ortogonales</h1>
+  <p>Escribe los números separados por coma.</p>
+  <label>Vector A: <input id="a" value="1, -2"></label><br><br>
+  <label>Vector B: <input id="b" value="2, 1"></label><br><br>
+  <button onclick="comprobar()">Comprobar</button>
+  <p id="resultado"></p>
+
+  <script>
+    function sonOrtogonales(a, b) {
+      if (a.length !== b.length) return null; // longitudes distintas
+      let productoPunto = 0;
+      for (let i = 0; i < a.length; i++) productoPunto += a[i] * b[i];
+      return productoPunto === 0;
+    }
+
+    function leerVector(texto) {
+      return texto.split(",").map(x => Number(x.trim()));
+    }
+
+    function comprobar() {
+      const a = leerVector(document.getElementById("a").value);
+      const b = leerVector(document.getElementById("b").value);
+      const salida = document.getElementById("resultado");
+
+      if (a.some(isNaN) || b.some(isNaN)) {
+        salida.textContent = "Escribe solo números separados por coma.";
+        return;
+      }
+      const r = sonOrtogonales(a, b);
+      if (r === null) salida.textContent = "Los vectores deben tener la misma longitud.";
+      else salida.textContent = r ? "Sí son ortogonales (true)" : "No son ortogonales (false)";
+    }
+  </script>
+</body>
+</html>
