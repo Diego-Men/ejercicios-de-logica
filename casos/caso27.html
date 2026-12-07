@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Caso 2 - Figuras con asteriscos</title>
+</head>
+<body>
+  <h1>Caso 2: Figuras con asteriscos</h1>
+  <label>Tamaño del lado: <input id="lado" type="number" value="5" min="1"></label>
+  <select id="figura">
+    <option value="cuadrado">Cuadrado</option>
+    <option value="triangulo">Triángulo</option>
+    <option value="rombo">Rombo (extra)</option>
+    <option value="cuadradoHueco">Cuadrado hueco (extra)</option>
+  </select>
+  <button onclick="dibujar()">Dibujar</button>
+  <pre id="salida" style="font-size: 20px; line-height: 1.1;"></pre>
+
+  <script>
+    function cuadrado(n) {
+      let r = "";
+      for (let i = 0; i < n; i++) r += "* ".repeat(n).trim() + "\n";
+      return r;
+    }
+
+    function cuadradoHueco(n) {
+      let r = "";
+      for (let i = 0; i < n; i++) {
+        let fila = [];
+        for (let j = 0; j < n; j++) {
+          fila.push(i === 0 || i === n - 1 || j === 0 || j === n - 1 ? "*" : " ");
+        }
+        r += fila.join(" ") + "\n";
+      }
+      return r;
+    }
+
+    function triangulo(n) {
+      let r = "";
+      for (let i = 1; i <= n; i++) {
+        r += " ".repeat(n - i) + "* ".repeat(i).trimEnd() + "\n";
+      }
+      return r;
+    }
+
+    function rombo(n) {
+      let r = "";
+      for (let i = 1; i <= n; i++) r += " ".repeat(n - i) + "* ".repeat(i).trimEnd() + "\n";
+      for (let i = n - 1; i >= 1; i--) r += " ".repeat(n - i) + "* ".repeat(i).trimEnd() + "\n";
+      return r;
+    }
+
+    function dibujar() {
+      const n = parseInt(document.getElementById("lado").value);
+      const figura = document.getElementById("figura").value;
+      const figuras = { cuadrado, triangulo, rombo, cuadradoHueco };
+      document.getElementById("salida").textContent =
+        n > 0 ? figuras[figura](n) : "Escribe un tamaño mayor a 0.";
+    }
+  </script>
+</body>
+</html>
