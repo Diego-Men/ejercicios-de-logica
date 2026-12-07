@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Caso 4 - Máquina expendedora</title>
+</head>
+<body>
+  <h1>Caso 4: Máquina expendedora</h1>
+  <p>Productos disponibles:</p>
+  <ul>
+    <li>1 - Agua (100 céntimos)</li>
+    <li>2 - Refresco (150 céntimos)</li>
+    <li>3 - Galletas (200 céntimos)</li>
+    <li>4 - Chocolate (255 céntimos)</li>
+  </ul>
+  <p>Monedas aceptadas (céntimos): 5, 10, 50, 100, 200</p>
+
+  <label>Monedas (separadas por coma): <input id="monedas" value="200, 100"></label><br><br>
+  <label>Número de producto: <input id="producto" type="number" value="3"></label><br><br>
+  <button onclick="usar()">Comprar</button>
+  <p id="resultado"></p>
+
+  <script>
+    const productos = {
+      1: { nombre: "Agua", precio: 100 },
+      2: { nombre: "Refresco", precio: 150 },
+      3: { nombre: "Galletas", precio: 200 },
+      4: { nombre: "Chocolate", precio: 255 }
+    };
+    const monedasValidas = [200, 100, 50, 10, 5]; // de mayor a menor
+
+    function expendedora(monedas, numero) {
+      if (!monedas.every(m => monedasValidas.includes(m))) {
+        return { mensaje: "Hay monedas no soportadas.", producto: null, cambio: monedas };
+      }
+      const producto = productos[numero];
+      if (!producto) {
+        return { mensaje: "El producto no existe.", producto: null, cambio: monedas };
+      }
+      const total = monedas.reduce((suma, m) => suma + m, 0);
+      if (total < producto.precio) {
+        return { mensaje: "Dinero insuficiente.", producto: null, cambio: monedas };
+      }
+
+      let resto = total - producto.precio;
+      const cambio = [];
+      for (const moneda of monedasValidas) {
+        while (resto >= moneda) {
+          cambio.push(moneda);
+          resto -= moneda;
+        }
+      }
+      return { mensaje: "Compra realizada.", producto: producto.nombre, cambio: cambio };
+    }
+
+    function usar() {
+      const monedas = document.getElementById("monedas").value
+        .split(",").filter(x => x.trim() !== "").map(Number);
+      const numero = parseInt(document.getElementById("producto").value);
+      const r = expendedora(monedas, numero);
+      document.getElementById("resultado").innerHTML =
+        r.mensaje + "<br>Producto: " + (r.producto ?? "ninguno") +
+        "<br>Cambio: [" + r.cambio.join(", ") + "]";
+    }
+  </script>
+</body>
+</html>
