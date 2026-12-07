@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Caso 1 - Piedra, papel o tijera</title>
+</head>
+<body>
+  <h1>Caso 1: Piedra, papel o tijera</h1>
+  <p>Escribe las jugadas separadas por coma (Jugador1-Jugador2). Ejemplo: R-S, S-R, P-S</p>
+  <input id="jugadas" value="R-S, S-R, P-S" size="40">
+  <button onclick="jugar()">Calcular</button>
+  <p id="resultado"></p>
+
+  <script>
+    function ganador(partidas) {
+      let p1 = 0, p2 = 0;
+      const gana = { R: "S", S: "P", P: "R" }; // cada letra le gana a la indicada
+      for (const [a, b] of partidas) {
+        if (gana[a] === b) p1++;
+        else if (gana[b] === a) p2++;
+      }
+      if (p1 > p2) return "Player 1";
+      if (p2 > p1) return "Player 2";
+      return "Tie";
+    }
+
+    function jugar() {
+      const texto = document.getElementById("jugadas").value;
+      const partidas = texto.split(",").map(j => j.trim().toUpperCase().split("-"));
+      const valido = partidas.every(p => p.length === 2 && p.every(x => ["R", "P", "S"].includes(x)));
+      document.getElementById("resultado").textContent =
+        valido ? "Resultado: " + ganador(partidas) : "Jugadas no válidas. Usa solo R, P o S.";
+    }
+  </script>
+</body>
+</html>
